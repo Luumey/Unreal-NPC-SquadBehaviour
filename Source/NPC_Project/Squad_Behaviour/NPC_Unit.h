@@ -18,14 +18,11 @@ public:
 
 private:
 
-	class USphereComponent* MergeZone;
-	class USquad* Squad;
+	bool Squadleader;
 
-	UFUNCTION()
-		void OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+	class ASquad* ActiveSquad;
 
-	UFUNCTION()
-		void OnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex);
+	int32 Team;
 
 protected:
 	// Called when the game starts or when spawned
@@ -38,6 +35,13 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
-	USquad* GetSquad();
+	ASquad* GetActiveSquad();
 
+	void SetActiveSquad(ASquad* _Squad);
+
+	int32 GetTeam();
+
+	void SetTeam(int32 teamNum);
+
+	void CreateOwnSquad();
 };
